@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Complet Performance — Ironman 70.3</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d10;
+  --surface: #13161b;
+  --surface2: #191d24;
+  --surface3: #1f242d;
+  --border: #252b36;
+  --border2: #2e3645;
+  --accent: #00d4ff;
+  --accent2: #ff6b2b;
+  --accent3: #7fff6b;
+  --gold: #ffd166;
+  --purple: #c77dff;
+  --teal: #2ec4b6;
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+  --swim: #00d4ff;
+  --bike: #ff6b2b;
+  --run: #7fff6b;
+  --nut: #ffd166;
+  --mental: #c77dff;
+  --phase1: #4a7fd4;
+  --phase2: #2ec4b6;
+  --phase3: #e06030;
+  --raceday: #d4a830;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ─── STICKY NAV ─── */
+.main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11,13,16,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display:none; }
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  padding: 14px 24px 14px 0;
+  border-right: 1px solid var(--border);
+  margin-right: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.swim  { border-bottom-color: var(--swim);    color: var(--swim); }
+.nav-link.bike  { border-bottom-color: var(--bike);    color: var(--bike); }
+.nav-link.run   { border-bottom-color: var(--run);     color: var(--run); }
+.nav-link.nut   { border-bottom-color: var(--nut);     color: var(--nut); }
+.nav-link.mental{ border-bottom-color: var(--mental);  color: var(--mental); }
+.nav-link.p1    { border-bottom-color: var(--phase1);  color: #7ba3e0; }
+.nav-link.p2    { border-bottom-color: var(--phase2);  color: var(--teal); }
+.nav-link.p3    { border-bottom-color: var(--phase3);  color: #e8855a; }
+.nav-link.rd    { border-bottom-color: var(--raceday); color: #e8c970; }
+
+.nav-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 55% 50% at 85% 45%, rgba(0,212,255,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 55% at 15% 75%, rgba(255,107,43,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 60% 20%, rgba(127,255,107,0.03) 0%, transparent 55%);
+  pointer-events:none;
+}
+
+.hero-eyebrow {
+  font-family:'DM Mono', monospace;
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color: var(--accent);
+  margin-bottom:24px;
+  opacity:0; animation: fadeUp 0.6s ease 0.1s forwards;
+}
+
+.hero h1 {
+  font-family:'Bebas Neue', sans-serif;
+  font-size: clamp(80px,13vw,180px);
+  line-height:0.88;
+  letter-spacing:2px;
+  margin-bottom:36px;
+  opacity:0; animation: fadeUp 0.7s ease 0.2s forwards;
+}
+.hero h1 .c1 { color: var(--accent); }
+.hero h1 .c2 { color: var(--accent2); display:block; }
+
+.hero-desc {
+  max-width:600px;
+  font-size:16px;
+  color: var(--text-muted);
+  line-height:1.85;
+  margin-bottom:52px;
+  opacity:0; animation: fadeUp 0.7s ease 0.35s forwards;
+}
+
+.hero-stats {
+  display:flex; gap:48px; flex-wrap:wrap;
+  opacity:0; animation: fadeUp 0.7s ease 0.5s forwards;
+}
+
+.stat { display:flex; flex-direction:column; gap:5px; }
+.stat-num {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:44px; line-height:1;
+}
+.stat-num.s { color:var(--swim); }
+.stat-num.b { color:var(--bike); }
+.stat-num.r { color:var(--run); }
+.stat-label {
+  font-family:'DM Mono', monospace;
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color: var(--text-muted);
+}
+
+.hero-chapters {
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:48px;
+  opacity:0; animation: fadeUp 0.7s ease 0.65s forwards;
+}
+
+.chapter-pill {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 16px; border-radius:3px;
+  font-family:'DM Mono', monospace;
+  font-size:9px; letter-spacing:2px; text-transform:uppercase;
+  border: 1px solid;
+}
+.chapter-pill.perf  { border-color:rgba(0,212,255,0.3);  color:var(--accent);  background:rgba(0,212,255,0.06); }
+.chapter-pill.nutri { border-color:rgba(255,209,102,0.3); color:var(--nut);    background:rgba(255,209,102,0.06); }
+
+/* ─── SHARED LAYOUT ─── */
+.wrap { max-width:1100px; margin:0 auto; padding:0 64px; }
+
+section { padding:88px 0; border-top:1px solid var(--border); }
+
+.section-tag {
+  font-family:'DM Mono', monospace;
+  font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  color: var(--text-muted); margin-bottom:10px;
+}
+
+.section-title {
+  font-family:'Bebas Neue', sans-serif;
+  font-size: clamp(38px,5vw,70px);
+  line-height:0.95; letter-spacing:1px;
+  margin-bottom:48px;
+}
+
+/* chapter divider */
+.chapter-banner {
+  padding:48px 64px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:24px;
+  background: var(--surface2);
+}
+.chapter-banner-num {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:88px; line-height:1;
+  opacity:0.12; flex-shrink:0;
+}
+.chapter-banner-title {
+  font-family:'Bebas Neue', sans-serif;
+  font-size: clamp(32px,4vw,58px);
+  line-height:1; letter-spacing:1px;
+}
+.chapter-banner-desc {
+  font-size:14px; color:var(--text-muted); margin-top:8px; max-width:600px;
+}
+
+/* ─── CARDS ─── */
+.cards { display:grid; gap:16px; }
+.cards.col3 { grid-template-columns:repeat(3,1fr); }
+.cards.col2 { grid-template-columns:repeat(2,1fr); }
+.cards.col4 { grid-template-columns:repeat(4,1fr); }
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:26px;
+  position:relative; overflow:hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover { transform:translateY(-3px); border-color:var(--border2); }
+
+.card::before {
+  content:''; position:absolute;
+  top:0; left:0; right:0; height:2px;
+}
+.card.swim::before  { background:linear-gradient(90deg,var(--swim),transparent); }
+.card.bike::before  { background:linear-gradient(90deg,var(--bike),transparent); }
+.card.run::before   { background:linear-gradient(90deg,var(--run),transparent); }
+.card.nut::before   { background:linear-gradient(90deg,var(--nut),transparent); }
+.card.mental::before{ background:linear-gradient(90deg,var(--mental),transparent); }
+.card.p1::before    { background:linear-gradient(90deg,var(--phase1),transparent); }
+.card.p2::before    { background:linear-gradient(90deg,var(--phase2),transparent); }
+.card.p3::before    { background:linear-gradient(90deg,var(--phase3),transparent); }
+.card.rd::before    { background:linear-gradient(90deg,var(--raceday),transparent); }
+.card.base::before  { background:linear-gradient(90deg,#555,transparent); }
+
+.card-tag {
+  font-family:'DM Mono', monospace;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  margin-bottom:10px; display:block;
+}
+.card-tag.swim  { color:var(--swim); }
+.card-tag.bike  { color:var(--bike); }
+.card-tag.run   { color:var(--run); }
+.card-tag.nut   { color:var(--nut); }
+.card-tag.mental{ color:var(--mental); }
+.card-tag.p1    { color:var(--phase1); }
+.card-tag.p2    { color:var(--phase2); }
+.card-tag.p3    { color:var(--phase3); }
+.card-tag.rd    { color:var(--raceday); }
+
+.card h3 { font-weight:500; font-size:15px; margin-bottom:10px; line-height:1.35; }
+.card p  { font-size:13px; color:var(--text-muted); line-height:1.75; }
+.card p strong { color:var(--text); font-weight:500; }
+
+/* ─── KEYDATA ─── */
+.keydata {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.keydata-header {
+  padding:12px 24px;
+  border-bottom:1px solid var(--border);
+  font-family:'DM Mono', monospace;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-muted);
+}
+.krow {
+  display:grid;
+  gap:16px;
+  padding:15px 24px;
+  border-bottom:1px solid var(--border);
+  align-items:center;
+}
+.krow:last-child { border-bottom:none; }
+.krow:hover { background:var(--surface2); }
+.krow.c4 { grid-template-columns:160px 110px 1fr 110px; }
+.krow.c3 { grid-template-columns:160px 1fr 130px; }
+.krow.c2 { grid-template-columns:1fr 2fr; }
+
+.kval {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:22px;
+}
+.kval.swim  { color:var(--swim); }
+.kval.bike  { color:var(--bike); }
+.kval.run   { color:var(--run); }
+.kval.nut   { color:var(--nut); }
+.kval.p1    { color:var(--phase1); }
+.kval.p2    { color:var(--phase2); }
+.kval.p3    { color:var(--phase3); }
+.kval.rd    { color:var(--raceday); }
+
+.klabel { font-weight:500; font-size:13px; }
+.kdesc  { font-size:12px; color:var(--text-muted); line-height:1.65; }
+.kdesc strong { color:var(--text); font-weight:500; }
+
+.kbadge {
+  font-family:'DM Mono', monospace;
+  font-size:9px; letter-spacing:1px;
+  padding:3px 9px; border-radius:3px;
+  display:inline-block;
+  text-align:center;
+}
+.kbadge.hi  { background:rgba(46,196,182,0.2); color:var(--teal); }
+.kbadge.med { background:rgba(74,127,212,0.2); color:var(--phase1); }
+.kbadge.lo  { background:rgba(100,116,139,0.2); color:var(--text-muted); }
+.kbadge.crit{ background:rgba(224,96,48,0.2); color:var(--phase3); }
+.kbadge.gold{ background:rgba(212,168,48,0.2); color:var(--raceday); }
+
+/* ─── HIGHLIGHT ─── */
+.hl {
+  border-radius:10px;
+  padding:22px 28px;
+  margin:20px 0;
+  border-left:3px solid;
+}
+.hl.science { background:rgba(46,196,182,0.06); border-color:var(--teal); }
+.hl.warn    { background:rgba(224,96,48,0.06);  border-color:var(--phase3); }
+.hl.gold    { background:rgba(212,168,48,0.06); border-color:var(--raceday); }
+.hl.blue    { background:rgba(74,127,212,0.06); border-color:var(--phase1); }
+.hl.purple  { background:rgba(199,125,255,0.06);border-color:var(--mental); }
+
+.hl-tag {
+  font-family:'DM Mono', monospace;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  margin-bottom:8px; display:block;
+}
+.hl.science .hl-tag { color:var(--teal); }
+.hl.warn    .hl-tag { color:var(--phase3); }
+.hl.gold    .hl-tag { color:var(--raceday); }
+.hl.blue    .hl-tag { color:var(--phase1); }
+.hl.purple  .hl-tag { color:var(--mental); }
+
+.hl p { font-size:13px; color:var(--text-muted); line-height:1.8; }
+.hl p strong { color:var(--text); font-weight:500; }
+
+/* ─── TWO / THREE COL ─── */
+.two-col   { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+
+/* ─── TIMELINE ─── */
+.tl { position:relative; padding-left:36px; }
+.tl::before {
+  content:''; position:absolute;
+  left:8px; top:10px; bottom:10px;
+  width:1px; background:var(--border);
+}
+.tl-item { position:relative; margin-bottom:28px; }
+.tl-item::before {
+  content:''; position:absolute;
+  left:-30px; top:8px;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--accent);
+  border:2px solid var(--bg);
+  box-shadow:0 0 0 1px var(--accent);
+}
+.tl-item.p1::before { background:var(--phase1); box-shadow:0 0 0 1px var(--phase1); }
+.tl-item.p2::before { background:var(--phase2); box-shadow:0 0 0 1px var(--phase2); }
+.tl-item.p3::before { background:var(--phase3); box-shadow:0 0 0 1px var(--phase3); }
+.tl-item.rd::before { background:var(--raceday); box-shadow:0 0 0 1px var(--raceday); }
+
+.tl-phase {
+  font-family:'DM Mono', monospace;
+  font-size:9px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--accent); margin-bottom:4px;
+}
+.tl-phase.p1 { color:var(--phase1); }
+.tl-phase.p2 { color:var(--phase2); }
+.tl-phase.p3 { color:var(--phase3); }
+.tl-phase.rd { color:var(--raceday); }
+
+.tl-title { font-weight:500; font-size:15px; margin-bottom:6px; }
+.tl-body  { font-size:13px; color:var(--text-muted); line-height:1.75; }
+.tl-body strong { color:var(--text); font-weight:500; }
+
+/* ─── RACE TIMELINE ─── */
+.race-tl { display:flex; flex-direction:column; gap:0; }
+.rt-row {
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:32px;
+  position:relative;
+}
+.rt-row::before {
+  content:''; position:absolute;
+  left:119px; top:36px; bottom:-20px;
+  width:1px; background:var(--border);
+}
+.rt-row:last-child::before { display:none; }
+.rt-time {
+  font-family:'DM Mono', monospace;
+  font-size:11px; font-weight:500;
+  text-align:right; padding-top:8px;
+  line-height:1.5; color:var(--raceday);
+}
+.rt-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px 24px;
+  margin-bottom:20px;
+  position:relative;
+}
+.rt-card::before {
+  content:''; position:absolute;
+  left:-9px; top:14px;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--raceday);
+  border:3px solid var(--bg);
+}
+.rt-card h4 { font-weight:500; font-size:14px; margin-bottom:8px; }
+.rt-card p  { font-size:13px; color:var(--text-muted); line-height:1.7; }
+.rt-card p strong { color:var(--text); font-weight:500; }
+.rt-card p + p { margin-top:8px; }
+
+/* ─── DISCIPLINE HEADER ─── */
+.disc-header {
+  display:flex; align-items:center; gap:20px; margin-bottom:36px;
+}
+.disc-icon {
+  width:52px; height:52px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; flex-shrink:0;
+}
+.disc-icon.swim  { background:rgba(0,212,255,0.1); }
+.disc-icon.bike  { background:rgba(255,107,43,0.1); }
+.disc-icon.run   { background:rgba(127,255,107,0.1); }
+.disc-icon.nut   { background:rgba(255,209,102,0.1); }
+.disc-icon.mental{ background:rgba(199,125,255,0.1); }
+
+.disc-title {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:40px; letter-spacing:1px; line-height:1;
+}
+.disc-title.swim  { color:var(--swim); }
+.disc-title.bike  { color:var(--bike); }
+.disc-title.run   { color:var(--run); }
+.disc-title.nut   { color:var(--nut); }
+.disc-title.mental{ color:var(--mental); }
+.disc-title.p1    { color:var(--phase1); }
+.disc-title.p2    { color:var(--phase2); }
+.disc-title.p3    { color:var(--phase3); }
+.disc-title.rd    { color:var(--raceday); }
+
+/* ─── SUPPLEMENT GRID ─── */
+.supp-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.supp-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+}
+.supp-name { font-weight:500; font-size:14px; margin-bottom:6px; }
+.supp-dose {
+  font-family:'DM Mono', monospace;
+  font-size:10px; color:var(--nut);
+  display:block; margin-bottom:8px;
+}
+.ev {
+  font-family:'DM Mono', monospace;
+  font-size:9px; padding:3px 9px; border-radius:3px;
+  display:inline-block; letter-spacing:1px;
+}
+.ev.A { background:rgba(46,196,182,0.2); color:var(--teal); }
+.ev.B { background:rgba(74,127,212,0.2); color:var(--phase1); }
+.ev.C { background:rgba(212,168,48,0.2); color:var(--raceday); }
+.supp-desc { font-size:12px; color:var(--text-muted); margin-top:8px; line-height:1.65; }
+
+/* ─── DIVIDER ─── */
+.divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:40px 0; }
+
+/* ─── FOOTER ─── */
+footer {
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:60px 0 40px;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr; gap:60px; margin-bottom:40px; }
+
+footer h4 {
+  font-family:'DM Mono', monospace;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-muted); margin-bottom:16px;
+}
+
+.src-list { list-style:none; }
+.src-list li {
+  font-size:12px; color:var(--text-muted);
+  padding:6px 0; border-bottom:1px solid var(--border);
+  display:flex; gap:10px; align-items:flex-start; line-height:1.55;
+}
+.src-list li::before { content:'↗'; color:var(--accent2); flex-shrink:0; margin-top:1px; }
+.src-list a { color:rgba(0,212,255,0.6); text-decoration:none; }
+.src-list a:hover { color:var(--accent); }
+
+.footer-bottom {
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.footer-bottom p { font-size:11px; color:var(--text-muted); font-family:'DM Mono', monospace; }
+.footer-logo { font-family:'Bebas Neue', sans-serif; font-size:32px; color:var(--border2); letter-spacing:3px; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width:900px) {
+  .hero { padding:60px 24px; }
+  .wrap { padding:0 24px; }
+  .nav-inner { padding:0 16px; }
+  .chapter-banner { padding:36px 24px; }
+  .cards.col3,.cards.col2,.cards.col4 { grid-template-columns:1fr; }
+  .two-col,.three-col,.supp-grid { grid-template-columns:1fr; }
+  .krow.c4,.krow.c3 { grid-template-columns:1fr; }
+  .rt-row { grid-template-columns:70px 1fr; gap:16px; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal { opacity:0; transform:translateY(14px); transition:opacity 0.55s ease, transform 0.55s ease; }
+.reveal.in { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ NAV -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">70.3</div>
+    <a href="#physio" class="nav-link"><span class="nav-dot" style="background:#888"></span>Physiologie</a>
+    <a href="#natation" class="nav-link swim"><span class="nav-dot" style="background:var(--swim)"></span>Natation</a>
+    <a href="#velo" class="nav-link bike"><span class="nav-dot" style="background:var(--bike)"></span>Vélo</a>
+    <a href="#course" class="nav-link run"><span class="nav-dot" style="background:var(--run)"></span>Course</a>
+    <a href="#mental" class="nav-link mental"><span class="nav-dot" style="background:var(--mental)"></span>Mental</a>
+    <a href="#periodisation" class="nav-link"><span class="nav-dot" style="background:#888"></span>Périodisation</a>
+    <a href="#n-fondements" class="nav-link nut"><span class="nav-dot" style="background:var(--nut)"></span>Nutrition</a>
+    <a href="#phase1" class="nav-link p1"><span class="nav-dot" style="background:var(--phase1)"></span>Ph. Base</a>
+    <a href="#phase2" class="nav-link p2"><span class="nav-dot" style="background:var(--phase2)"></span>Ph. Seuil</a>
+    <a href="#phase3" class="nav-link p3"><span class="nav-dot" style="background:var(--phase3)"></span>Ph. Spécif.</a>
+    <a href="#raceday" class="nav-link rd"><span class="nav-dot" style="background:var(--raceday)"></span>Race Day</a>
+    <a href="#supplements" class="nav-link"><span class="nav-dot" style="background:#888"></span>Suppléments</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ HERO -->
+<div class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Guide complet · Synthèse scientifique PubMed 2019–2026</p>
+    <h1>IRONMAN<br><span class="c1">70</span><span class="c2">.3</span></h1>
+    <p class="hero-desc">Performance, entraînement, nutrition et hydratation — ce que la science publiée dit vraiment à l'athlète d'endurance qui prépare un demi-Ironman.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num s">1,9 km</span><span class="stat-label">Natation</span></div>
+      <div class="stat"><span class="stat-num b">90 km</span><span class="stat-label">Cyclisme</span></div>
+      <div class="stat"><span class="stat-num r">21,1 km</span><span class="stat-label">Course</span></div>
+    </div>
+    <div class="hero-chapters">
+      <span class="chapter-pill perf">① Performance &amp; Entraînement</span>
+      <span class="chapter-pill nutri">② Nutrition &amp; Hydratation</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ CHAPITRE 1 BANNER -->
+<div class="chapter-banner">
+  <div class="chapter-banner-num" style="color:var(--accent)">01</div>
+  <div>
+    <div class="chapter-banner-title" style="color:var(--accent)">PERFORMANCE &amp; ENTRAÎNEMENT</div>
+    <p class="chapter-banner-desc">Physiologie, disciplines, gestion mentale, périodisation annuelle — les leviers scientifiquement validés pour progresser sur 70.3.</p>
+  </div>
+</div>
+
+<!-- ─── PHYSIOLOGIE ─── -->
+<section id="physio">
+  <div class="wrap">
+    <p class="section-tag reveal">Fondements physiologiques</p>
+    <h2 class="section-title reveal">Ce qui détermine<br>votre performance</h2>
+
+    <div class="hl science reveal">
+      <span class="hl-tag">📊 Consensus scientifique</span>
+      <p>Trois facteurs physiologiques primaires expliquent la majorité de la performance sur demi-distance : le <strong>VO2max</strong> (capacité maximale d'utilisation de l'oxygène), le <strong>seuil lactique</strong> (intensité maximale soutenable sans accumulation d'acide lactique), et <strong>l'économie de mouvement</strong>. Sur 70.3, le seuil lactique est le levier le plus actionnable. Un quatrième facteur récent s'impose : la <strong>durabilité</strong> — la capacité à maintenir ses qualités physiologiques après un effort prolongé (Röhrs &amp; Keller, Cologne 2025).</p>
+    </div>
+
+    <div class="cards col3 reveal">
+      <div class="card swim">
+        <span class="card-tag swim">Marqueur clé</span>
+        <h3>VO2max — plafond de capacité</h3>
+        <p>Le "moteur" maximal. Les recherches soulignent que la <strong>cinétique d'O₂</strong> — la vitesse à laquelle vous montez en régime — est aussi importante que la valeur absolue. Se traduit en natation par une aisance dès les premières centaines de mètres.</p>
+      </div>
+      <div class="card bike">
+        <span class="card-tag bike">Levier principal</span>
+        <h3>Seuil lactique — moteur du 70.3</h3>
+        <p>C'est le pourcentage de VO2max soutenable durablement. Sur 70.3, vous roulez et courez principalement <strong>autour ou en dessous</strong> de ce seuil. L'entraîner est la priorité n°1 pour progresser sur cette distance.</p>
+      </div>
+      <div class="card run">
+        <span class="card-tag run">Facteur différenciant</span>
+        <h3>Durabilité — tenir sous fatigue</h3>
+        <p>Concept mis en lumière en 2025 : capacité à <strong>maintenir ses qualités après un effort prolongé</strong>. Explique pourquoi vous courez bien ou mal après 90 km de vélo. Entraînable via les briques longues et l'adaptation métabolique lipidique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NATATION ─── -->
+<section id="natation">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon swim">🏊</div>
+      <div>
+        <p class="section-tag">Discipline 1 — 1,9 km</p>
+        <h2 class="disc-title swim">NATATION</h2>
+      </div>
+    </div>
+    <div class="hl gold reveal">
+      <span class="hl-tag">🎯 Objectif sur 70.3</span>
+      <p>La natation représente ~15% du temps total. L'enjeu n'est <strong>pas</strong> de nager vite, mais de nager <strong>économiquement</strong> pour arriver sur le vélo frais. Un nageur fort mais inefficace paie sur la course à pied.</p>
+    </div>
+    <div class="keydata reveal">
+      <div class="keydata-header">Paramètres de référence</div>
+      <div class="krow c4"><span class="klabel">Temps cible</span><span class="kval swim">~30'</span><span class="kdesc">1'35"/100m. En dessous de 35' pour un amateur bien entraîné.</span><span class="kbadge med">Objectif</span></div>
+      <div class="krow c4"><span class="klabel">Zone d'intensité</span><span class="kval swim">Z2</span><span class="kdesc">Effort conversationnel. Surtout pas de départ en sprint — vous le paieriez sur le vélo.</span><span class="kbadge hi">Priorité</span></div>
+      <div class="krow c4"><span class="klabel">Fréquence</span><span class="kval swim">2–3×/sem</span><span class="kdesc">La fréquence prime sur le volume. 3 séances courtes &gt; 1 longue pour la technique.</span><span class="kbadge med">Structure</span></div>
+    </div>
+    <div class="cards col3 reveal">
+      <div class="card swim">
+        <span class="card-tag swim">Technique</span>
+        <h3>Priorité absolue : la prise d'eau</h3>
+        <p>Investissez dans quelques séances avec un coach technique. La vidéo sous-marine révèle des défauts invisibles depuis le bord. Un mauvais appui coûte plus que tout autre défaut.</p>
+      </div>
+      <div class="card swim">
+        <span class="card-tag swim">Spécifique 70.3</span>
+        <h3>Simuler la transition</h3>
+        <p>Terminez certaines séances natation par 10–15' de vélo immédiatement. La transition "nage→vélo" crée une désorientation cardiaque. La pratiquer réduit la dette physiologique en course.</p>
+      </div>
+      <div class="card swim">
+        <span class="card-tag swim">Race Day</span>
+        <h3>Gestion du départ</h3>
+        <p>Les études sur le pacing (Knechtle 2025) confirment : les athlètes qui <strong>démarrent trop fort</strong> paient systématiquement plus loin. Positionnez-vous sur les côtés si vous n'êtes pas un nageur de tête.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VÉLO ─── -->
+<section id="velo">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon bike">🚴</div>
+      <div>
+        <p class="section-tag">Discipline 2 — 90 km</p>
+        <h2 class="disc-title bike">CYCLISME</h2>
+      </div>
+    </div>
+    <div class="hl gold reveal">
+      <span class="hl-tag">🎯 Discipline pivot du 70.3</span>
+      <p>Le vélo représente ~50% du temps total et conditionne la course à pied. Les études sur l'ultra-triathlon (Knechtle 2025, Scientific Reports) montrent que <strong>la variabilité de pacing au vélo est le premier prédicteur du temps total</strong>. Trop fort trop tôt = jambes détruites pour le semi-marathon.</p>
+    </div>
+    <div class="two-col reveal">
+      <div class="keydata">
+        <div class="keydata-header">Zones d'entraînement</div>
+        <div class="krow c2"><span class="klabel">Z2 — Base aérobie</span><span class="kdesc"><strong>80% du volume.</strong> Adaptations mitochondriales. Conversation possible. C'est ici que se construit la durabilité.</span></div>
+        <div class="krow c2"><span class="klabel">Z4 — Seuil</span><span class="kdesc">Intervalles 8–20 min. Entraîne directement la puissance soutenable sur 90 km.</span></div>
+        <div class="krow c2"><span class="klabel">Z5–6 — VO2max</span><span class="kdesc"><strong>20% haute intensité.</strong> Améliore le plafond aérobie selon la méthode polarisée.</span></div>
+      </div>
+      <div class="keydata">
+        <div class="keydata-header">Paramètres de course</div>
+        <div class="krow c2"><span class="klabel">Intensité cible</span><span class="kdesc"><strong>75–80% FTP.</strong> Zone 3 basse. Confortable mais productif. Jamais "confortablement difficile".</span></div>
+        <div class="krow c2"><span class="klabel">Cadence</span><span class="kdesc"><strong>85–90 RPM.</strong> Préserve les fibres musculaires pour la course à pied.</span></div>
+        <div class="krow c2"><span class="klabel">Temps cible</span><span class="kdesc"><strong>~2h30</strong> sur 90 km plat pour un amateur bien entraîné.</span></div>
+      </div>
+    </div>
+    <div class="cards col3 reveal">
+      <div class="card bike">
+        <span class="card-tag bike">Méthode polarisée</span>
+        <h3>80/20 — la plus validée</h3>
+        <p><strong>80% facile (Z2), 20% très intense.</strong> Évitez la zone grise modérée qui fatigue sans construire autant. Contre-intuitif mais robuste scientifiquement sur les athlètes d'endurance.</p>
+      </div>
+      <div class="card bike">
+        <span class="card-tag bike">Adaptation cardiaque</span>
+        <h3>Le cœur du cycliste s'adapte</h3>
+        <p>Di Gioia et al. (2025, 282 athlètes olympiques) : cyclistes et triathlètes présentent <strong>l'hypertrophie cardiaque la plus prononcée</strong> — adaptation positive. Plus grand volume ventriculaire gauche = meilleur débit cardiaque.</p>
+      </div>
+      <div class="card bike">
+        <span class="card-tag bike">Pacing stratégique</span>
+        <h3>Commencer 5% en dessous</h3>
+        <p>Sur un parcours vallonné, gardez une <strong>puissance constante</strong> plutôt qu'une vitesse constante dans les côtes. De Lucia 2025 : avoir un concurrent visible devant améliore la performance — utilisez-le.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COURSE ─── -->
+<section id="course">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon run">🏃</div>
+      <div>
+        <p class="section-tag">Discipline 3 — 21,1 km</p>
+        <h2 class="disc-title run">COURSE À PIED</h2>
+      </div>
+    </div>
+    <div class="hl science reveal">
+      <span class="hl-tag">🔬 Röhrs &amp; Keller — Cologne 2025</span>
+      <p>Après un vélo épuisant, le corps <strong>bascule massivement vers les lipides comme carburant</strong> (↓glucides, ↑graisses). La capacité à utiliser les graisses efficacement est <strong>fortement corrélée à la performance en course sous fatigue</strong>. Le VO2max, l'économie de course et ce shift métabolique expliquent <strong>88% de la performance</strong> en course après le vélo (R²=0,88).</p>
+    </div>
+    <div class="keydata reveal">
+      <div class="keydata-header">Paramètres de la durabilité</div>
+      <div class="krow c4"><span class="klabel">Glucides disponibles</span><span class="kval run">↓ CHO</span><span class="kdesc">Baisse après le vélo. Le corps compense en brûlant plus de graisses — si vous l'y avez entraîné via les sorties lipidiques.</span><span class="kbadge crit">Critique</span></div>
+      <div class="krow c4"><span class="klabel">Oxydation graisses</span><span class="kval run">↑ FO</span><span class="kdesc">Augmentée sous fatigue. Entraînable via les sorties longues en zone basse avec peu de glucides.</span><span class="kbadge hi">Entraînable</span></div>
+      <div class="krow c4"><span class="klabel">Coût de la foulée</span><span class="kval run">≈ Stable</span><span class="kdesc">Bonne nouvelle : l'économie de course reste quasiment stable malgré la fatigue chez les athlètes bien entraînés.</span><span class="kbadge med">Stable</span></div>
+    </div>
+    <div class="cards col3 reveal">
+      <div class="card run">
+        <span class="card-tag run">Entraînement spécifique</span>
+        <h3>Les briques vélo-course</h3>
+        <p>Courir immédiatement après le vélo est la forme d'entraînement la plus spécifique. <strong>10–20 min de course après chaque longue sortie vélo.</strong> Montez progressivement jusqu'à des briques longues (90'+45').</p>
+      </div>
+      <div class="card run">
+        <span class="card-tag run">Économie de course</span>
+        <h3>Chaussures à plaque carbone</h3>
+        <p>Les études récentes confirment une réduction du coût énergétique de <strong>3–4%</strong> avec les chaussures à plaque carbone. Sur 21 km, cela représente une économie réelle — mais il faut s'y habituer à l'entraînement.</p>
+      </div>
+      <div class="card run">
+        <span class="card-tag run">Pacing semi-marathon</span>
+        <h3>Départ conservateur, finir fort</h3>
+        <p>Les meilleurs finisseurs <strong>accélèrent légèrement sur la 2e moitié</strong> (negative split). Partez 5–8 sec/km plus lentement que votre allure cible sur les 5 premiers km.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MENTAL ─── -->
+<section id="mental">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon mental">🧠</div>
+      <div>
+        <p class="section-tag">Facteur souvent négligé</p>
+        <h2 class="disc-title mental">MENTAL &amp; RÉCUPÉRATION</h2>
+      </div>
+    </div>
+    <div class="hl purple reveal">
+      <span class="hl-tag">🔬 Qian et al. — Journal of Sports Sciences, 2025</span>
+      <p>Étude sur 60 athlètes élites : une tâche cognitive de 90 min avant l'effort <strong>réduit significativement la performance physique</strong>. L'oxygénation préfrontale corrèle à r=0,81 avec la baisse de performance. La semaine précédant une compétition, <strong>gérez votre charge mentale autant que votre charge physique.</strong></p>
+    </div>
+    <div class="two-col reveal">
+      <div>
+        <div class="tl">
+          <div class="tl-item">
+            <p class="tl-phase">HRV quotidienne</p>
+            <p class="tl-title">Piloter par la variabilité cardiaque</p>
+            <p class="tl-body">Les athlètes qui ajustent leur charge selon leur HRV matinale progressent mieux que ceux sur plan rigide. HRV basse = réduire l'intensité, pas le volume.</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-phase">Sommeil</p>
+            <p class="tl-title">Premier vecteur de récupération</p>
+            <p class="tl-body">8h minimum en période intense. La nuit avant la course n'est pas critique — c'est celle d'avant-avant qui compte. Horaires réguliers les 2 semaines avant.</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-phase">Semaine de compétition</p>
+            <p class="tl-title">Réduire le stress cognitif</p>
+            <p class="tl-body">Réunions intenses, écrans tardifs, décisions stressantes drainent les mêmes ressources que l'effort physique. Planifiez une semaine calme au travail.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cards col3" style="grid-template-columns:1fr;">
+          <div class="card mental">
+            <span class="card-tag mental">Dissociation</span>
+            <h3>Diviser pour régner</h3>
+            <p>Sur le semi, découpez en segments de 3–4 km. Ne pensez pas à la distance totale mais au prochain ravitaillement. Technique validée pour réduire la perception de l'effort.</p>
+          </div>
+          <div class="card mental">
+            <span class="card-tag mental">Pacing psychologique</span>
+            <h3>La concurrence accélère</h3>
+            <p>De Lucia 2025 : <strong>avoir un concurrent visible devant améliore la performance.</strong> Repérez quelqu'un à votre niveau et utilisez-le comme pace-maker.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PÉRIODISATION ─── -->
+<section id="periodisation">
+  <div class="wrap">
+    <p class="section-tag reveal">Structure annuelle</p>
+    <h2 class="section-title reveal">Périodisation type 70.3</h2>
+    <div class="tl reveal">
+      <div class="tl-item p1">
+        <p class="tl-phase p1">Phase 1 — 8–12 semaines</p>
+        <p class="tl-title">Construction de la base aérobie</p>
+        <p class="tl-body">95% du volume en Z1–Z2. Volume progressif. Focus sur la technique (natation), l'économie de course, le positionnement aéro. Pas d'intensité élevée. C'est ici que se construisent les adaptations mitochondriales qui font tout le reste. Voir Phase Base nutrition.</p>
+      </div>
+      <div class="tl-item p2">
+        <p class="tl-phase p2">Phase 2 — 8–10 semaines</p>
+        <p class="tl-title">Développement du seuil</p>
+        <p class="tl-body">Introduction de l'intensité Z4 (intervalles 2×/semaine). Sorties longues maintenues. Briques vélo-course hebdomadaires. Volume 80%, intensité 20%. Montée progressive 3 semaines sur 4, récupération la 4e. Voir Phase Seuil nutrition.</p>
+      </div>
+      <div class="tl-item p3">
+        <p class="tl-phase p3">Phase 3 — 4–6 semaines</p>
+        <p class="tl-title">Spécifique et affûtage</p>
+        <p class="tl-body">Simulations à allure course. Nutrition testée et verrouillée. Longues briques à intensité race. Les 2 dernières semaines : réduction du volume de 40–50%, maintien de l'intensité. Ne rien faire de nouveau. Voir Phase Spécifique nutrition.</p>
+      </div>
+      <div class="tl-item rd">
+        <p class="tl-phase rd">Semaine J</p>
+        <p class="tl-title">Affûtage et gestion du stress</p>
+        <p class="tl-body">Volume minimal, 2–3 séances courtes d'activation. Nuit de J-2 prioritaire sur J-1. Alimentation riche en glucides J-3 à J-1. Matériel préparé à J-2. Réduisez le stress cognitif comme le stress physique. Voir Race Day nutrition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ CHAPITRE 2 BANNER -->
+<div class="chapter-banner" id="n-fondements">
+  <div class="chapter-banner-num" style="color:var(--nut)">02</div>
+  <div>
+    <div class="chapter-banner-title" style="color:var(--nut)">NUTRITION &amp; HYDRATATION</div>
+    <p class="chapter-banner-desc">De la phase base au jour de course : comment adapter votre alimentation séance par séance pour maximiser les adaptations et performer le jour J.</p>
+  </div>
+</div>
+
+<!-- ─── FONDEMENTS NUTRITION ─── -->
+<section>
+  <div class="wrap">
+    <p class="section-tag reveal">Principe fondateur</p>
+    <h2 class="section-title reveal">La nutrition<br>périodisée</h2>
+    <div class="hl science reveal">
+      <span class="hl-tag">📊 Morton et al. — UCI Sports Nutrition Project, 2025</span>
+      <p>La nutrition n'est plus seulement un apport énergétique — c'est un <strong>signal de régulation cellulaire</strong>. Ce que vous mangez, quand vous le mangez, et en quelle quantité, modifie les voies de signalisation qui contrôlent les adaptations à l'entraînement. Le concept clé : <strong>adapter l'apport en glucides séance par séance</strong> selon l'intensité et l'objectif — pas la même chose tous les jours.</p>
+    </div>
+    <div class="cards col3 reveal">
+      <div class="card nut">
+        <span class="card-tag nut">Règle 01</span>
+        <h3>Glucides selon l'intensité</h3>
+        <p>Beaucoup avant/pendant les séances dures, moins avant les séances faciles. C'est la base de la périodisation nutritionnelle. Ni trop ni trop peu — chaque séance a ses besoins propres.</p>
+      </div>
+      <div class="card nut">
+        <span class="card-tag nut">Règle 02</span>
+        <h3>Protéines stables et élevées</h3>
+        <p><strong>1,6–2,1 g/kg/jour</strong> en toutes circonstances. Pas seulement les jours d'effort — la synthèse protéique se poursuit la nuit et les jours de repos. Répartir sur 4–5 prises de 20–35 g.</p>
+      </div>
+      <div class="card nut">
+        <span class="card-tag nut">Règle 03</span>
+        <h3>Ne rien tester le jour J</h3>
+        <p>Tout ce que vous mangez en course doit avoir été <strong>testé et retesté à l'entraînement</strong>. L'estomac s'entraîne comme les jambes. La surprise digestive peut ruiner une course en quelques kilomètres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PHASE BASE NUTRITION ─── -->
+<section id="phase1">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon nut">🌱</div>
+      <div>
+        <p class="section-tag">Nutrition — Phase 1 · 8 à 12 semaines</p>
+        <h2 class="disc-title p1">PHASE BASE</h2>
+      </div>
+    </div>
+    <div class="hl science reveal">
+      <span class="hl-tag">🔬 Kripp et al. — Frontiers in Nutrition, 2026</span>
+      <p>Étude sur 8 semaines sur des coureurs entraînés : la périodisation des glucides améliore la <strong>flexibilité métabolique</strong> et l'<strong>économie de course au seuil lactique</strong>. Les phases basses en glucides augmentent l'oxydation des graisses — avantage clé pour tenir la durée sur 70.3.</p>
+    </div>
+    <div class="keydata reveal">
+      <div class="keydata-header">Apports journaliers — Phase Base</div>
+      <div class="krow c4"><span class="klabel">Glucides</span><span class="kval p1">5–7 g/kg</span><span class="kdesc">Jours d'entraînement moyen. Réduire à 3–5 g/kg les jours de repos ou séances légères pour stimuler l'adaptation lipidique.</span><span class="kbadge med">Modulé</span></div>
+      <div class="krow c4"><span class="klabel">Protéines</span><span class="kval p1">1,6–2,0 g/kg</span><span class="kdesc">Stable tous les jours, même au repos. Priorité aux sources complètes : œufs, viande, poisson, légumineuses + céréales.</span><span class="kbadge hi">Constant</span></div>
+      <div class="krow c4"><span class="klabel">Lipides</span><span class="kval p1">1,2–1,5 g/kg</span><span class="kdesc">Essentiels pour les hormones et l'immunité. Ne pas les réduire pour maigrir pendant l'entraînement intense.</span><span class="kbadge med">Stable</span></div>
+      <div class="krow c4"><span class="klabel">Bilan calorique</span><span class="kval p1">Équilibre</span><span class="kdesc">Ne pas être en déficit calorique pendant les blocs d'entraînement. Un déficit prolongé dégrade les adaptations et augmente le risque de blessure.</span><span class="kbadge crit">Vigilance</span></div>
+    </div>
+    <div class="cards col3 reveal">
+      <div class="card p1">
+        <span class="card-tag p1">Stratégie clé</span>
+        <h3>"Train Low" sélectif</h3>
+        <p>1–2 fois par semaine : sortie longue <strong>à jeun ou avec stock glycogène bas</strong>. Durée : 60–90 min max, intensité Z1–Z2 strict. Stimule puissamment l'oxydation des graisses. Jamais sur une séance d'intervalles.</p>
+      </div>
+      <div class="card p1">
+        <span class="card-tag p1">Séances intenses</span>
+        <h3>Charger avant les séances clés</h3>
+        <p>Lors des 20% de séances à haute intensité, <strong>recharger en glucides la veille et 2h avant</strong> : 1–2 g/kg. Ne jamais faire une séance intense avec glycogène bas — qualité compromise, risque de blessure augmenté.</p>
+      </div>
+      <div class="card p1">
+        <span class="card-tag p1">Récupération</span>
+        <h3>Fenêtre 30–60 min post-effort</h3>
+        <p>Après chaque séance de plus d'1h : <strong>1,0–1,2 g/kg de glucides + 20–25 g de protéines</strong> dans les 30–60 min. Un verre de lait chocolaté + banane fonctionne très bien et est accessible.</p>
+      </div>
+    </div>
+    <h3 style="font-weight:500; font-size:17px; margin:36px 0 20px;" class="reveal">Hydratation en Phase Base</h3>
+    <div class="cards col2 reveal">
+      <div class="card p1">
+        <span class="card-tag p1">Quotidien</span>
+        <h3>35–40 ml/kg/jour</h3>
+        <p>Pour un athlète de 70 kg : ~2,5 L/jour minimum. Urine claire à jaune pâle = hydratation correcte. Urine foncée = déficit à corriger avant la prochaine séance.</p>
+      </div>
+      <div class="card p1">
+        <span class="card-tag p1">Pendant l'effort</span>
+        <h3>400–600 ml/heure (Z2)</h3>
+        <p>Eau suffisante pour les sorties &lt; 75 min. Au-delà, préférer une boisson légèrement électrolytique (300–500 mg Na/h) pour maintenir le sodium et prévenir la fatigue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PHASE SEUIL NUTRITION ─── -->
+<section id="phase2">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon nut">⚡</div>
+      <div>
+        <p class="section-tag">Nutrition — Phase 2 · 8 à 10 semaines</p>
+        <h2 class="disc-title p2">PHASE SEUIL</h2>
+      </div>
+    </div>
+    <div class="hl blue reveal">
+      <span class="hl-tag">📊 Gejl &amp; Nybo — JISSN, 2021 (méta-analyse)</span>
+      <p>Méta-analyse sur 9 études : la restriction périodisée en glucides <strong>n'améliore pas la performance</strong> chez des athlètes déjà bien entraînés comparée à un régime riche en glucides. Conclusion pratique : <strong>pendant la phase seuil, chargez en glucides avant et après les séances intenses.</strong> Le "train low" reste utile pour les séances faciles seulement.</p>
+    </div>
+    <div class="keydata reveal">
+      <div class="keydata-header">Apports journaliers — Phase Seuil (jours intenses)</div>
+      <div class="krow c4"><span class="klabel">Glucides</span><span class="kval p2">7–10 g/kg</span><span class="kdesc">Jours avec intervalles ou longue sortie. Les jours de récupération, revenir à 5–6 g/kg. Céréales, pâtes, riz, fruits.</span><span class="kbadge hi">Élevé</span></div>
+      <div class="krow c4"><span class="klabel">Protéines</span><span class="kval p2">1,8–2,2 g/kg</span><span class="kdesc">Légèrement augmenté vs base — volume et intensité plus importants exigent plus de réparation musculaire.</span><span class="kbadge hi">Maintenu haut</span></div>
+      <div class="krow c4"><span class="klabel">Repas pré-séance</span><span class="kval p2">2–3h avant</span><span class="kdesc">1–2 g/kg de glucides + protéines légères. Éviter graisses et fibres en excès. Dernier repas solide 2h avant minimum.</span><span class="kbadge crit">Important</span></div>
+      <div class="krow c4"><span class="klabel">Récupération</span><span class="kval p2">1,2 g/kg CHO</span><span class="kdesc">+ 25–30 g de protéines dans les 30 min post-effort. La qualité de la récupération conditionne la qualité de la séance suivante.</span><span class="kbadge hi">Priorité</span></div>
+    </div>
+    <div class="hl warn reveal">
+      <span class="hl-tag">⚠️ Erreur fréquente en phase seuil</span>
+      <p>Sous-manger pour "perdre du poids" pendant les blocs d'entraînement intense est <strong>contre-productif</strong>. Le déficit énergétique relatif en sport (RED-S) dégrade les adaptations, augmente les blessures et affecte la récupération. Si vous voulez optimiser votre composition corporelle, faites-le pendant la phase base, jamais pendant la phase seuil.</p>
+    </div>
+    <h3 style="font-weight:500; font-size:17px; margin:36px 0 20px;" class="reveal">Nutrition sur les briques vélo–course</h3>
+    <div class="cards col3 reveal">
+      <div class="card p2">
+        <span class="card-tag p2">Sur le vélo</span>
+        <h3>Commencer à manger tôt</h3>
+        <p>Dès les <strong>20 premières minutes</strong> de vélo, commencer à ingérer des glucides — même sans faim. Sur une brique 90 min, viser <strong>50–70 g/h</strong> de glucides + 500 ml de boisson isotonique.</p>
+      </div>
+      <div class="card p2">
+        <span class="card-tag p2">Transition</span>
+        <h3>Gel dans les dernières minutes</h3>
+        <p>Si la brique inclut une course &gt; 20 min : prendre un <strong>gel 10 min avant la fin du vélo</strong>. Cela amorce l'apport énergétique pour la course sans surcharger l'estomac pendant la transition.</p>
+      </div>
+      <div class="card p2">
+        <span class="card-tag p2">Entraîner le gut</span>
+        <h3>Augmenter progressivement</h3>
+        <p>Malone et al. (2021) : l'intestin possède des transporteurs qui s'adaptent. Augmenter graduellement de <strong>30 → 60 → 90 g/h</strong> sur plusieurs semaines pour atteindre la capacité d'absorption cible sans troubles digestifs.</p>
+      </div>
+    </div>
+    <div class="keydata reveal" style="margin-top:32px;">
+      <div class="keydata-header">Hydratation selon l'effort — Phase Seuil</div>
+      <div class="krow c4"><span class="klabel">Séance Z4 &lt; 90 min</span><span class="kval p2">600–800 ml/h</span><span class="kdesc">Avec électrolytes. Boisson isotonique (sodium 500–700 mg/L). L'eau pure à haute intensité ne remplace pas les électrolytes.</span><span class="kbadge med">Électrolytes</span></div>
+      <div class="krow c4"><span class="klabel">Longue sortie &gt; 2h</span><span class="kval p2">500–750 ml/h</span><span class="kdesc">Selon la chaleur. Pesez-vous avant/après les premières longues sorties pour calibrer vos pertes individuelles.</span><span class="kbadge crit">Calibrer</span></div>
+      <div class="krow c4"><span class="klabel">Jours chauds/humides</span><span class="kval p2">×1,3–1,5</span><span class="kdesc">Sodium jusqu'à 1000 mg/h. Commencer à s'hydrater 2h avant l'effort (500 ml + sel) plutôt que rattraper en cours.</span><span class="kbadge crit">Majorer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PHASE SPÉCIFIQUE NUTRITION ─── -->
+<section id="phase3">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon nut">🎯</div>
+      <div>
+        <p class="section-tag">Nutrition — Phase 3 · 4 à 6 semaines</p>
+        <h2 class="disc-title p3">PHASE SPÉCIFIQUE</h2>
+      </div>
+    </div>
+    <div class="hl gold reveal">
+      <span class="hl-tag">🧪 King et al. — Nutrients, 2022</span>
+      <p>L'intestin s'adapte aux doses élevées de glucides, mais cette adaptation <strong>prend plusieurs semaines et demande une pratique régulière</strong>. Les athlètes qui testent pour la première fois 90 g/h en course subissent des troubles digestifs. <strong>Simulez 3–4 fois votre stratégie course pendant cette phase</strong> avant de la valider définitivement.</p>
+    </div>
+    <div class="two-col reveal">
+      <div class="keydata">
+        <div class="keydata-header">Nutrition simulation longue brique</div>
+        <div class="krow c3"><span class="klabel">J-1 soir</span><span class="kdesc">Repas riche en glucides (pâtes, riz, pain). 3–5 g/kg. Éviter les fibres excessives et aliments nouveaux.</span><span class="kbadge hi">Charge</span></div>
+        <div class="krow c3"><span class="klabel">Matin J (–3h)</span><span class="kdesc">1–3 g/kg glucides. Repas connu et testé. Café si habituel. Aucun aliment nouveau, graisses limitées.</span><span class="kbadge med">Connu</span></div>
+        <div class="krow c3"><span class="klabel">Sur le vélo</span><span class="kdesc">60–90 g/h. Tester exactement les produits prévus en course. Chronomètre toutes les 20–25 min.</span><span class="kbadge crit">Exact</span></div>
+        <div class="krow c3"><span class="klabel">Sur la course</span><span class="kdesc">30–60 g/h. Gels à chaque ravitaillement. Tester vos gels avec de l'eau (jamais avec une boisson isotonique).</span><span class="kbadge med">Pratiqué</span></div>
+      </div>
+      <div>
+        <div class="hl warn">
+          <span class="hl-tag">⚠️ Gel + boisson isotonique = risque gastrique</span>
+          <p>Prendre un gel sucré avec une boisson isotonique crée un afflux osmotique dans l'intestin qui provoque nausées et crampes. <strong>Gel → eau plate.</strong> Boisson isotonique entre les gels. Jamais les deux ensemble.</p>
+        </div>
+        <div class="cards col3" style="grid-template-columns:1fr; margin-top:16px;">
+          <div class="card p3">
+            <span class="card-tag p3">J-7 à J-4</span>
+            <h3>Alimentation normale</h3>
+            <p>Continuez votre alimentation habituelle. Ne changez rien. Cette période est psychologiquement délicate — résistez aux envies de tout modifier.</p>
+          </div>
+          <div class="card p3">
+            <span class="card-tag p3">J-3 à J-1</span>
+            <h3>Charge glucidique progressive</h3>
+            <p><strong>7–10 g/kg/jour de glucides.</strong> Aliments peu fibreux. Réduire les graisses. Le poids peut légèrement augmenter (le glycogène retient l'eau) — c'est normal et positif.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RACE DAY ─── -->
+<section id="raceday">
+  <div class="wrap">
+    <div class="disc-header reveal">
+      <div class="disc-icon nut">🏁</div>
+      <div>
+        <p class="section-tag">Le grand jour</p>
+        <h2 class="disc-title rd">RACE DAY</h2>
+      </div>
+    </div>
+    <div class="hl science reveal">
+      <span class="hl-tag">💡 Apports cibles sur le 70.3</span>
+      <p><strong>Vélo (2h30) :</strong> 150–225 g de glucides · 1,25–1,875 L de liquide · 1,25–2,5 g de sodium.<br>
+      <strong>Course (1h45–2h15) :</strong> 50–120 g de glucides · 525 ml–1,125 L de liquide.<br>
+      <strong>Total course :</strong> ~200–345 g de glucides · ~1,75–3 L de liquide · ~1,75–3 g de sodium.<br>
+      Ces chiffres sont des cibles — votre tolérance individuelle prime toujours sur les moyennes.</p>
+    </div>
+    <div class="race-tl reveal">
+      <div class="rt-row">
+        <div class="rt-time">Veille<br>J-1</div>
+        <div class="rt-card">
+          <h4>Hydratation + charge finale</h4>
+          <p><strong>Dîner :</strong> pâtes ou riz, sauce légère, protéine maigre. 7–10 g/kg de glucides sur la journée.</p>
+          <p><strong>Hydratation :</strong> 35–40 ml/kg. Urine claire avant le coucher.</p>
+          <p>Préparez tous vos ravitaillements (gels numérotés, boissons, barres) et posez-les dans votre sac. Couchez-vous tôt.</p>
+        </div>
+      </div>
+      <div class="rt-row">
+        <div class="rt-time">J<br>–3h00</div>
+        <div class="rt-card">
+          <h4>Petit-déjeuner race day</h4>
+          <p><strong>Quantité :</strong> 1–3 g/kg de glucides (pour 70 kg : 70–210 g).</p>
+          <p><strong>Exemples testés :</strong> flocons d'avoine + banane + miel / pain blanc + confiture + jus de fruits / riz blanc + sucre.</p>
+          <p><strong>Café</strong> si habituel. <strong>Hydratation :</strong> 500–750 ml d'eau. Évitez les fibres, graisses en excès, aliments nouveaux.</p>
+        </div>
+      </div>
+      <div class="rt-row">
+        <div class="rt-time">J<br>–45 min</div>
+        <div class="rt-card">
+          <h4>Activation pré-départ</h4>
+          <p><strong>Option gel :</strong> 30–40 g de glucides si plus de 3h depuis le petit-déjeuner.</p>
+          <p><strong>Caféine :</strong> 3–6 mg/kg prise 45–60 min avant le départ si stratégie caféine prévue (et testée !).</p>
+          <p><strong>Hydratation :</strong> 400–500 ml d'eau dans les 2h avant le départ.</p>
+        </div>
+      </div>
+      <div class="rt-row">
+        <div class="rt-time">NATA-<br>TION<br>~30'</div>
+        <div class="rt-card">
+          <h4>Rien à ingérer — protéger l'hydratation</h4>
+          <p>La natation est courte (20–35 min). Aucune nutrition nécessaire. Votre stock de glycogène est suffisant.</p>
+          <p><strong>Concentrez-vous uniquement sur le pacing et la technique.</strong></p>
+        </div>
+      </div>
+      <div class="rt-row">
+        <div class="rt-time">VÉLO<br>90 km<br>~2h30</div>
+        <div class="rt-card">
+          <h4>Plan vélo — le segment le plus critique</h4>
+          <p><strong>Démarrer dans les 15–20 premières minutes</strong>, avant d'avoir faim ou soif.</p>
+          <p><strong>Glucides :</strong> 60–90 g/h. Mélange glucose + fructose (2:1). Répartir toutes les 20–25 min (gel toutes les 25 min + boisson entre les gels).</p>
+          <p><strong>Hydratation :</strong> 500–750 ml/h d'eau ou boisson isotonique légère. Boire aux ravitaillements officiels.</p>
+          <p><strong>Sodium :</strong> 500–1000 mg/h selon la chaleur. Boissons électrolytiques ou comprimés de sel.</p>
+          <p><strong>Derniers 10 km :</strong> dernier gel, réduire l'eau, préparer mentalement la course à pied.</p>
+        </div>
+      </div>
+      <div class="rt-row">
+        <div class="rt-time">SEMI<br>21 km<br>~1h50</div>
+        <div class="rt-card">
+          <h4>Course à pied — difficile mais critique</h4>
+          <p><strong>Commencer dès le premier ravitaillement (km 2–3)</strong> — l'estomac est plus sensible en course qu'à vélo.</p>
+          <p><strong>Glucides :</strong> 30–60 g/h. Gels liquides, boissons de course, cola en 2e moitié si toléré.</p>
+          <p><strong>Hydratation :</strong> 300–500 ml/h. Petite gorgée à <em>chaque</em> ravitaillement plutôt que grandes quantités en une fois.</p>
+          <p><strong>Gel caféiné :</strong> au km 8–10 si testé à l'entraînement. <strong>Cola (km 14+) :</strong> sucrose + caféine + sodium — stratégie à tester avant.</p>
+        </div>
+      </div>
+      <div class="rt-row">
+        <div class="rt-time">POST<br>COURSE</div>
+        <div class="rt-card">
+          <h4>Récupération immédiate — dans la première heure</h4>
+          <p><strong>Glucides :</strong> 1–1,5 g/kg dès que possible. <strong>Protéines :</strong> 25–40 g pour initier la réparation musculaire.</p>
+          <p><strong>Liquides :</strong> 1,5 L par kg de poids perdu. <strong>Sodium :</strong> nourriture salée bienvenue.</p>
+          <p>Ne pas forcer une grande quantité d'eau pure — risque d'hyponatrémie dilutionnelle (Armstrong 2025).</p>
+        </div>
+      </div>
+    </div>
+    <div class="hl warn reveal" style="margin-top:32px;">
+      <span class="hl-tag">⚠️ Armstrong et al. — 2025 — 220 cas d'hyponatrémie</span>
+      <p>L'hyponatrémie (sodium trop bas) survient souvent chez des athlètes qui <strong>boivent trop d'eau pure</strong> sans sel. Les symptômes (nausée, confusion, œdèmes) peuvent mimer la déshydratation. Solution : préférer les boissons électrolytiques à l'eau pure, surtout par chaleur ou effort &gt; 4h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SUPPLÉMENTS ─── -->
+<section id="supplements">
+  <div class="wrap">
+    <p class="section-tag reveal">Compléments alimentaires</p>
+    <h2 class="section-title reveal">Suppléments<br><span style="font-size:0.55em; font-style:italic; color:var(--text-muted);">ce qui est prouvé vs ce qui ne l'est pas</span></h2>
+    <div class="supp-grid reveal">
+      <div class="supp-card">
+        <div class="supp-name">Caféine</div>
+        <span class="supp-dose">3–6 mg/kg · 45–60 min avant</span>
+        <span class="ev A">Niveau A</span>
+        <p class="supp-desc">L'ergogène le plus documenté en endurance. Réduit la perception de l'effort, améliore l'endurance. Tester à l'entraînement impérativement.</p>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Glucides exogènes</div>
+        <span class="supp-dose">60–90 g/h · ratio G+F 2:1</span>
+        <span class="ev A">Niveau A</span>
+        <p class="supp-desc">La forme de supplémentation la plus efficace en endurance. Le mélange glucose:fructose est essentiel pour dépasser 60 g/h sans problème digestif.</p>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Sodium / Électrolytes</div>
+        <span class="supp-dose">500–1000 mg Na/h en course</span>
+        <span class="ev A">Niveau A</span>
+        <p class="supp-desc">Prévention de l'hyponatrémie et maintien du volume plasmatique. Indispensable sur les longues distances et par chaleur.</p>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Nitrates (betterave)</div>
+        <span class="supp-dose">300–600 mg · 2–3h avant</span>
+        <span class="ev B">Niveau B</span>
+        <p class="supp-desc">Améliore l'économie d'oxygène. Protocole : 3–6 jours de chargement avant la course + dose aiguë le jour J. Plus efficace chez les athlètes modérément entraînés.</p>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Créatine</div>
+        <span class="supp-dose">3–5 g/j · phase base</span>
+        <span class="ev B">Niveau B</span>
+        <p class="supp-desc">Utile en phase hivernale pour soutenir les séances de force et maintenir la masse musculaire. Moins pertinent en phase spécifique (légère rétention d'eau).</p>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Bêta-alanine</div>
+        <span class="supp-dose">3,2–6,4 g/j · ≥ 4 semaines</span>
+        <span class="ev B">Niveau B</span>
+        <p class="supp-desc">Améliore la tolérance à l'effort intense. Plus utile pour les accélérations et finales que pour l'endurance pure sur 70.3.</p>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Vitamine D</div>
+        <span class="supp-dose">1000–2000 UI/j</span>
+        <span class="ev B">Niveau B</span>
+        <p class="supp-desc">Déficience très fréquente chez les athlètes d'endurance. Impacte la fonction musculaire, l'immunité et la récupération. Doser en amont avant de supplémenter.</p>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Magnésium</div>
+        <span class="supp-dose">300–400 mg/j le soir</span>
+        <span class="ev C">Niveau C</span>
+        <p class="supp-desc">Perdu par la sueur. Favorise le sommeil et réduit les crampes. Formes bisglycinate ou malate mieux tolérées. Déficience fréquente chez les athlètes.</p>
+      </div>
+    </div>
+    <div class="hl warn reveal" style="margin-top:24px;">
+      <span class="hl-tag">❌ Ce qui n'est pas ou peu prouvé</span>
+      <p><strong>BCAA isolés</strong> (les protéines alimentaires suffisent) · <strong>Cétones exogènes</strong> (Tiller 2019 : preuves insuffisantes) · <strong>HMB</strong> (preuves contradictoires) · <strong>Antioxydants haute dose</strong> (peuvent bloquer les adaptations) · <strong>Régime cétogène</strong> pour la performance (compromet les efforts de haute intensité — non recommandé sur 70.3).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Sources PubMed citées</h4>
+        <ul class="src-list">
+          <li>Röhrs &amp; Keller (2025) — Durabilité triathlètes juniors — <a href="https://doi.org/10.1123/ijspp.2025-0009">doi:10.1123/ijspp.2025-0009</a></li>
+          <li>Keller et al. (2026) — Protocole test performance sous fatigue — <a href="https://doi.org/10.1123/ijspp.2025-0240">doi:10.1123/ijspp.2025-0240</a></li>
+          <li>Qian et al. (2025) — Fatigue mentale et performance — <a href="https://doi.org/10.1080/02640414.2025.2573575">doi:10.1080/02640414.2025.2573575</a></li>
+          <li>Di Gioia et al. (2025) — Hypertrophie cardiaque et disciplines d'endurance — <a href="https://doi.org/10.1007/s10554-025-03430-w">doi:10.1007/s10554-025-03430-w</a></li>
+          <li>De Lucia et al. (2025) — Déception et pacing en endurance — <a href="https://doi.org/10.1177/00315125251344402">doi:10.1177/00315125251344402</a></li>
+          <li>Knechtle et al. (2025) — Pacing et différences de sexe — <a href="https://doi.org/10.1038/s41598-025-14578-9">doi:10.1038/s41598-025-14578-9</a></li>
+          <li>Armstrong et al. (2025) — Hyponatrémie d'effort — <a href="https://doi.org/10.2147/OAJSM.S556848">doi:10.2147/OAJSM.S556848</a></li>
+          <li>Morton et al. (2025) — Nutritional Periodization, UCI Sports Nutrition — <a href="https://doi.org/10.1123/ijsnem.2025-0073">doi:10.1123/ijsnem.2025-0073</a></li>
+          <li>Kripp et al. (2026) — Periodized carbohydrate &amp; running economy — <a href="https://doi.org/10.3389/fnut.2025.1750042">doi:10.3389/fnut.2025.1750042</a></li>
+          <li>Gejl &amp; Nybo (2021) — Méta-analyse périodisation CHO — <a href="https://doi.org/10.1186/s12970-021-00435-3">doi:10.1186/s12970-021-00435-3</a></li>
+          <li>King et al. (2022) — Gut training &amp; carbohydrate loading — <a href="https://doi.org/10.3390/nu14091929">doi:10.3390/nu14091929</a></li>
+          <li>Malone et al. (2021) — Exogenous carbohydrate utilisation — <a href="https://doi.org/10.1007/s00421-021-04609-4">doi:10.1007/s00421-021-04609-4</a></li>
+          <li>Tiller et al. (2019) — ISSN Position Stand ultra-marathon nutrition — <a href="https://doi.org/10.1186/s12970-019-0312-9">doi:10.1186/s12970-019-0312-9</a></li>
+          <li>Prieto-Bellver et al. (2024) — Periodized CHO vs high-CHO cyclists — <a href="https://doi.org/10.3390/nu16020318">doi:10.3390/nu16020318</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Note</h4>
+        <p style="font-size:12px; color:var(--text-muted); line-height:1.8;">Ce guide est une synthèse scientifique à visée éducative. Les recommandations sont basées sur des études publiées dans des revues à comité de lecture indexées dans PubMed. Elles doivent être adaptées à votre profil individuel. Consultez un médecin du sport ou nutritionniste pour une planification personnalisée.</p>
+        <div class="divider" style="margin:24px 0;"></div>
+        <h4>Contenu</h4>
+        <p style="font-size:12px; color:var(--text-muted); line-height:1.9;">
+          ① Performance &amp; Entraînement<br>
+          — Physiologie fondamentale<br>
+          — Natation · Cyclisme · Course<br>
+          — Mental &amp; Récupération<br>
+          — Périodisation annuelle<br><br>
+          ② Nutrition &amp; Hydratation<br>
+          — Phase Base · Seuil · Spécifique<br>
+          — Race Day heure par heure<br>
+          — Guide suppléments
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Guide complet Ironman 70.3 · Synthèse PubMed · Mars 2026</p>
+      <div class="footer-logo">70.3</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
